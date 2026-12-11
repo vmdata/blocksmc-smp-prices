@@ -1,0 +1,601 @@
+/* ------------------------------------------------------------------ *
+ * Dark theme. tools/check-contrast.mjs reads the tokens below and checks
+ * every text/background pair against WCAG 2.1 AA (4.5:1 text, 3:1 UI).
+ * ------------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+
+  --page: #111111;
+  --surface: #1b1b1b;
+  --surface-alt: #202020;
+  --head-bg: #262626;
+  --hover: #2c2c2c;
+  --input-bg: #141414;
+  --tile-bg: #2e2e2e;
+
+  --text: #ececec;
+  --text-soft: #c6c6c6;
+  --text-muted: #a8a8a8;
+  --price: #92dcac;
+  --link: #9fe0b6;
+
+  --line: #3a3a3a;
+  --line-strong: #7d7d7d;
+
+  --btn-bg: #262626;
+  --chip-on-bg: #3a3a3a;
+  --chip-on-text: #ffffff;
+
+  --focus: #f2f2f2;
+  --radius: 8px;
+  --wrap: 1240px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 20px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.wrap {
+  width: min(100% - 2.4rem, var(--wrap));
+  margin-inline: auto;
+}
+
+::selection {
+  background: var(--chip-on-bg);
+  color: var(--chip-on-text);
+}
+
+a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -12rem;
+  z-index: 100;
+  padding: 0.7rem 1.2rem;
+  background: var(--surface);
+  border: 3px solid var(--focus);
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------------------------------------------------------------- head */
+
+.page-head {
+  padding: 2.2rem 0 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 70ch;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- toolbar */
+
+.toolbar {
+  margin: 1.4rem 0 1rem;
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.search-row {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: block;
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.search {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--input-bg);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.search::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+kbd {
+  padding: 0.05rem 0.4rem;
+  font-family: inherit;
+  font-size: 0.9em;
+  color: var(--text);
+  background: var(--btn-bg);
+  border: 2px solid var(--line-strong);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+}
+
+.group {
+  margin: 1.2rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.9rem;
+  padding: 0.45rem 1.1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--btn-bg);
+  border: 2px solid var(--line-strong);
+  border-radius: 999px;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.chip:hover > span {
+  background: var(--hover);
+}
+
+.chip input:checked + span {
+  background: var(--chip-on-bg);
+  border-color: var(--chip-on-text);
+  color: var(--chip-on-text);
+}
+
+.chip .check {
+  display: none;
+  font-weight: 700;
+}
+
+.chip input:checked + span > .check {
+  display: inline;
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip > span {
+    transition: none;
+  }
+}
+
+.button {
+  min-height: 2.9rem;
+  padding: 0.5rem 1.4rem;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--btn-bg);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--hover);
+}
+
+.button.ghost {
+  flex: 0 0 auto;
+  min-height: 3.1rem;
+  background: transparent;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------- table */
+
+.count {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+}
+
+.count strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet caption {
+  text-align: left;
+}
+
+.sheet thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0;
+  background: var(--head-bg);
+  box-shadow: inset 0 -2px 0 var(--line-strong);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sheet thead th + th,
+.sheet tbody td + td,
+.sheet tbody th + td {
+  border-left: 1px solid var(--line);
+}
+
+.sheet .head-label {
+  display: inline-block;
+  padding: 0.7rem 0.85rem;
+}
+
+.sort-button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.85rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.sort-button:hover {
+  background: var(--hover);
+}
+
+.arrow {
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+th[aria-sort="ascending"] .arrow,
+th[aria-sort="descending"] .arrow {
+  color: var(--text);
+}
+
+th[aria-sort="ascending"] .arrow::before {
+  content: "▲";
+}
+
+th[aria-sort="descending"] .arrow::before {
+  content: "▼";
+}
+
+.sheet tbody th,
+.sheet tbody td {
+  padding: 0.5rem 0.85rem;
+  font-size: 1.05rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--line);
+}
+
+.sheet tbody tr:first-child > * {
+  border-top: 0;
+}
+
+.sheet tbody tr:nth-child(even) > * {
+  background: var(--surface-alt);
+}
+
+.sheet tbody tr:hover > * {
+  background: var(--hover);
+}
+
+.col-rank {
+  width: 4.5rem;
+}
+
+.col-price {
+  width: 9.5rem;
+}
+
+.col-stack {
+  width: 11rem;
+}
+
+.cell-rank {
+  text-align: right;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.cell-item {
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+
+.item-line {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.tile {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--tile-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tile img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.tile .placeholder {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cell-price,
+.cell-stack {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cell-price {
+  color: var(--price);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.cell-price.none {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.cell-stack {
+  color: var(--text-soft);
+}
+
+.empty {
+  padding: 1.4rem 0.9rem;
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  text-align: left;
+}
+
+.more-row {
+  display: flex;
+  justify-content: center;
+  padding: 1.2rem 0 0.4rem;
+}
+
+/* -------------------------------------------------------------- footer */
+
+.page-foot {
+  margin-top: 2rem;
+  padding: 1.6rem 0 2.2rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+  color: var(--text-soft);
+}
+
+.page-foot p {
+  margin: 0.35rem 0;
+  max-width: 75ch;
+}
+
+.notice {
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+/* --------------------------------------------------------- adaptations */
+
+@media (max-width: 720px) {
+  html {
+    font-size: 19px;
+  }
+
+  .wrap {
+    width: min(100% - 1.4rem, var(--wrap));
+  }
+
+  .toolbar {
+    padding: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .sheet .col-stack,
+  .sheet .cell-stack {
+    display: none;
+  }
+
+  .col-rank {
+    width: 3.2rem;
+  }
+
+  .col-price {
+    width: 7.5rem;
+  }
+
+  .sheet tbody th,
+  .sheet tbody td {
+    padding: 0.45rem 0.6rem;
+  }
+}
+
+/* Stronger contrast on request: harden the faint separators. */
+@media (prefers-contrast: more) {
+  :root {
+    --line: var(--line-strong);
+    --text-muted: var(--text-soft);
+    --surface-alt: var(--surface);
+  }
+}
+
+@media (forced-colors: active) {
+  .chip span,
+  .button,
+  .search,
+  .sheet,
+  .tile {
+    border: 2px solid ButtonText;
+  }
+
+  .chip input:checked + span {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

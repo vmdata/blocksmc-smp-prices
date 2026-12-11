@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111111" />
+    <title>BlocksMC SMP item prices</title>
+    <meta
+      name="description"
+      content="What every item is worth on the BlocksMC SMP, with search and filters."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#results">Skip to the item list</a>
+
+    <header class="page-head">
+      <div class="wrap">
+        <h1>BlocksMC SMP item prices</h1>
+        <p class="lede" id="summary">Loading the item list…</p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="toolbar" aria-labelledby="tools-heading">
+        <h2 class="visually-hidden" id="tools-heading">Search and filter</h2>
+
+        <div class="search-row">
+          <label class="field" for="search">
+            <span class="field-label">Search items</span>
+            <input
+              id="search"
+              class="search"
+              type="search"
+              name="search"
+              placeholder="Try “diamond”, “wool” or “netherite”"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="search-hint"
+            />
+          </label>
+          <button type="button" class="button ghost" id="clear" hidden>
+            Clear search
+          </button>
+        </div>
+        <p class="hint" id="search-hint">
+          Matches item names and ids. Press <kbd>/</kbd> to jump to the search
+          box, <kbd>Esc</kbd> to clear it.
+        </p>
+
+        <fieldset class="group">
+          <legend>Show</legend>
+          <div class="chips">
+            <label class="chip">
+              <input type="radio" name="filter" value="all" checked />
+              <span><span class="check" aria-hidden="true">&#10003;</span>All items</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="filter" value="priced" />
+              <span><span class="check" aria-hidden="true">&#10003;</span>With a price</span>
+            </label>
+            <label class="chip">
+              <input type="radio" name="filter" value="unpriced" />
+              <span><span class="check" aria-hidden="true">&#10003;</span>Without a price</span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
+
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+
+      <table class="sheet" id="results">
+        <caption class="visually-hidden">
+          Item prices on the BlocksMC SMP. Prices are for one item, before tax.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="col-rank">#</th>
+            <th scope="col" class="col-item" aria-sort="none">
+              <button type="button" class="sort-button" data-sort="name">
+                Item <span class="arrow" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th scope="col" class="col-price" aria-sort="descending">
+              <button type="button" class="sort-button" data-sort="price">
+                Price <span class="arrow" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th scope="col" class="col-stack">
+              <span class="head-label">Stack of 64</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <div class="more-row">
+        <button type="button" class="button" id="more" hidden>
+          Show more items
+        </button>
+      </div>
+
+      <noscript>
+        <p class="notice">
+          This page needs JavaScript to search and sort. You can still read the
+          data directly: <a href="items.json">items.json</a>,
+          <a href="items.high_to_low.json">items.high_to_low.json</a>,
+          <a href="items.low_to_high.json">items.low_to_high.json</a>.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="page-foot">
+      <div class="wrap">
+        <p>
+          1,506 items from the Minecraft item catalogue, priced on the BlocksMC
+          SMP. Prices are for one item, before tax; the stack column is 64× the
+          single price.
+        </p>
+        <p>
+          Data: <a href="items.json">items.json</a> ·
+          <a href="items.high_to_low.json">high to low</a> ·
+          <a href="items.low_to_high.json">low to high</a>
+        </p>
+        <p><a href="#top">Back to top</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
