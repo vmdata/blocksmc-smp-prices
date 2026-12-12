@@ -863,12 +863,6 @@
     "supported": true,
     "last_checked": "2026-12-12"
   },
-  "minecraft:armadillo_scute": {
-    "name": "Armadillo Scute",
-    "worth": 82.5,
-    "supported": true,
-    "last_checked": "2026-12-12"
-  },
   "minecraft:copper_block": {
     "name": "Copper Block",
     "worth": 79.2,
@@ -3247,6 +3241,12 @@
   },
   "minecraft:apple": {
     "name": "Apple",
+    "worth": 3.3,
+    "supported": true,
+    "last_checked": "2026-12-12"
+  },
+  "minecraft:armadillo_scute": {
+    "name": "Armadillo Scute",
     "worth": 3.3,
     "supported": true,
     "last_checked": "2026-12-12"

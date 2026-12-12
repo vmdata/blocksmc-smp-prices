@@ -5675,6 +5675,12 @@
     "supported": true,
     "last_checked": "2026-12-12"
   },
+  "minecraft:armadillo_scute": {
+    "name": "Armadillo Scute",
+    "worth": 3.3,
+    "supported": true,
+    "last_checked": "2026-12-12"
+  },
   "minecraft:baked_potato": {
     "name": "Baked Potato",
     "worth": 3.3,
@@ -8162,12 +8168,6 @@
   "minecraft:copper_block": {
     "name": "Copper Block",
     "worth": 79.2,
-    "supported": true,
-    "last_checked": "2026-12-12"
-  },
-  "minecraft:armadillo_scute": {
-    "name": "Armadillo Scute",
-    "worth": 82.5,
     "supported": true,
     "last_checked": "2026-12-12"
   },
