@@ -7,7 +7,7 @@ item prices for the blocksmc smp, covering the full item list.
 - 1,506 items
 - 1,402 with a price
 - 104 with no price
-- checked on 2026-12-12
+- checked on 2026-12-14
 
 ## site
 
