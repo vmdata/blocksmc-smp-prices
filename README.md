@@ -67,21 +67,31 @@ all three price files have the same 1,506 entries, only the order changes.
 | Netherite Leggings | 1,978.35 |
 | Netherite Helmet | 1,772.65 |
 
-## price changes (2026-12-12 → 2026-12-14)
+## price changes
 
-1,402 prices changed, 104 items still have no price, and no item gained or lost a
-price. 850 went up and 552 went down; the median move was +10%, and 691 items
-(about half the catalogue) moved by exactly ×1.1 (`0.55 → 0.61`, `5.5 → 6.05`),
-which is the most common change by far.
+Every run of the daily scrape (`prices-daily.timer` on the `core` host)
+rewrites this section from `price-changes.json` and only commits when at least
+one price actually moved.
+
+<!-- price-changes:start -->
+prices were last checked on **2026-12-14** (previous full check: 2026-12-12).
+
+| day | changed | up | down | median |
+| --- | ---: | ---: | ---: | ---: |
+| 2026-12-14 | 1,402 | 850 | 552 | +10% |
+
+### 2026-12-14
+
+- 1,402 of 1,402 priced items changed (850 up, 552 down, median +10%)
+- 104 items still have no price, 0 new and 0 gone since 2026-12-12
 
 | biggest rises | 2026-12-12 | 2026-12-14 |
 | --- | ---: | ---: |
 | Conduit | 0.55 | 1,355.2 |
 | Netherite Spear | 5.5 | 1,361.25 |
-| Waxed Copper Block | 0.55 | 32.67 |
-| Weathered Copper | 0.55 | 32.67 |
-| Oxidized Copper | 0.55 | 32.67 |
 | Exposed Copper | 0.55 | 32.67 |
+| Oxidized Copper | 0.55 | 32.67 |
+| Waxed Copper Block | 0.55 | 32.67 |
 
 | biggest falls | 2026-12-12 | 2026-12-14 |
 | --- | ---: | ---: |
@@ -89,32 +99,10 @@ which is the most common change by far.
 | Dragon Breath | 330 | 6.05 |
 | Prismarine Bricks | 99 | 2.42 |
 | Nether Wart Block | 89.1 | 2.42 |
-| Orange Tulip | 2.2 | 0.06 |
-| Red Tulip | 2.2 | 0.06 |
+| Lime Dye | 2.2 | 0.06 |
 
-| biggest moves in dollars | 2026-12-12 | 2026-12-14 | change |
-| --- | ---: | ---: | ---: |
-| Elytra | 38,500 | 42,350 | +3,850 |
-| Heavy Core | 22,000 | 24,200 | +2,200 |
-| Netherite Spear | 5.5 | 1,361.25 | +1,355.75 |
-| Conduit | 0.55 | 1,355.2 | +1,354.65 |
-| Enchanted Golden Apple | 5,500 | 6,050 | +550 |
-| Mace | 27,500 | 24,201.21 | −3,298.79 |
-| Trident | 2,750 | 302.5 | −2,447.5 |
-| Beacon | 5,500 | 3,630 | −1,870 |
-| Wither Skeleton Skull | 1,650 | 121 | −1,529 |
-| Emerald Block | 792 | 32.67 | −759.33 |
-
-Every 2026-12-14 value above, plus `stone`, `cobblestone`, `diamond`, `mace` and
-`trident`, was re-read from the server by hand after the run and matched. The
-full one-to-one list is the diff between the two data commits:
-
-```
-git diff 1cfff22 72d0331 -- items.json
-```
-
-(GitHub's web view puts that file behind "load diff": 2,909 of its 9,039 lines
-changed, which is over the size it renders inline.)
+the full one-to-one list is the last commit touching `items.json` (`git log -p -1 -- items.json`).
+<!-- price-changes:end -->
 
 ## no price
 

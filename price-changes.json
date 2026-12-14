@@ -1,0 +1,69 @@
+[
+  {
+    "date": "2026-12-14",
+    "previous": "2026-12-12",
+    "changed": 1402,
+    "up": 850,
+    "down": 552,
+    "added": 0,
+    "removed": 0,
+    "total": 1506,
+    "priced": 1402,
+    "unsupported": 104,
+    "median_pct": 10,
+    "rises": [
+      {
+        "name": "Conduit",
+        "old": 0.55,
+        "new": 1355.2
+      },
+      {
+        "name": "Netherite Spear",
+        "old": 5.5,
+        "new": 1361.25
+      },
+      {
+        "name": "Exposed Copper",
+        "old": 0.55,
+        "new": 32.67
+      },
+      {
+        "name": "Oxidized Copper",
+        "old": 0.55,
+        "new": 32.67
+      },
+      {
+        "name": "Waxed Copper Block",
+        "old": 0.55,
+        "new": 32.67
+      }
+    ],
+    "falls": [
+      {
+        "name": "Mushroom Stem",
+        "old": 4.4,
+        "new": 0.06
+      },
+      {
+        "name": "Dragon Breath",
+        "old": 330,
+        "new": 6.05
+      },
+      {
+        "name": "Prismarine Bricks",
+        "old": 99,
+        "new": 2.42
+      },
+      {
+        "name": "Nether Wart Block",
+        "old": 89.1,
+        "new": 2.42
+      },
+      {
+        "name": "Lime Dye",
+        "old": 2.2,
+        "new": 0.06
+      }
+    ]
+  }
+]
