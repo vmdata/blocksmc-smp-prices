@@ -69,9 +69,8 @@ all three price files have the same 1,506 entries, only the order changes.
 
 ## price changes
 
-Every run of the daily scrape (`prices-daily.timer` on the `core` host)
-rewrites this section from `price-changes.json` and only commits when at least
-one price actually moved.
+This section is generated from `price-changes.json` by `scripts/publish-prices.mjs`
+and only changes when at least one price actually moved.
 
 <!-- price-changes:start -->
 prices were last checked on **2026-12-14** (previous full check: 2026-12-12).
